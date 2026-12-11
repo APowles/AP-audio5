@@ -1,0 +1,21 @@
+name: Demonstration - alexandrine beats (not published)
+on:
+  push:
+    branches: [demo-beats]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'edge-tts>=6.1' && sudo apt-get install -y -q ffmpeg >/dev/null || true
+      - run: python3 _tools/demo/beats.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alexandrine-demo
+          path: out/
