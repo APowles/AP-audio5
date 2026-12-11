@@ -18,6 +18,6 @@ jobs:
       - run: python3 _tools/demo/beats.py
       - name: Save the demo MP3s to this branch
         run: |
-          if [ -z "$(ls out2/*.mp3 2>/dev/null)" ]; then exit 1; fi
+          if [ -z "$(ls out3/*.mp3 2>/dev/null)" ]; then exit 1; fi
           git config user.name "audio bot"; git config user.email "audio-bot@users.noreply.github.com"
-          git add out2 && git commit -q -m "Demo MP3s" && git push -q
+          git add out3 && git commit -q -m "Demo MP3s" && git push -q
